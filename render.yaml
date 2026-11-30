@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: classic-trading-gain-ai
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: INITIAL_CASH_MYR
+        value: "100"
+      - key: MAX_RISK_FRACTION
+        value: "0.01"
+      - key: MAX_DAILY_LOSS_MYR
+        value: "3"
+      - key: MAX_OPEN_POSITIONS
+        value: "2"
+      - key: PYTHON_VERSION
+        value: "3.12.8"
